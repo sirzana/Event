@@ -1,7 +1,7 @@
 -- Sample events. Dates are relative to today, so the site always has upcoming events.
 USE event_management;
 
-INSERT INTO events (slug, title, description, category, venue, city, event_date, start_time, capacity) VALUES
+INSERT IGNORE INTO events (slug, title, description, category, venue, city, event_date, start_time, capacity) VALUES
 ('annual-youth-leadership-summit', 'Annual Youth Leadership Summit',
  'A full day of talks, workshops and panel discussions for students and young professionals. Hear from founders, community leaders and educators, then break into small mentoring circles.',
  'Youth', 'Kathmandu Convention Hall', 'Kathmandu', DATE_ADD(CURDATE(), INTERVAL 12 DAY), '09:30:00', 400),
@@ -41,3 +41,4 @@ INSERT INTO events (slug, title, description, category, venue, city, event_date,
 ('campus-career-fair', 'Campus Career Fair',
  'Employers met graduating students for interviews, CV clinics and career talks across a full day.',
  'Youth', 'Kathmandu Convention Hall', 'Kathmandu', DATE_ADD(CURDATE(), INTERVAL -90 DAY), '09:00:00', 600);
+ 
