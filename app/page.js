@@ -1,38 +1,53 @@
 import Link from 'next/link';
 import EventCard from '@/components/EventCard';
-import { getUpcomingEvents } from '@/lib/events';
+import { getPastEvents, getUpcomingEvents } from '@/lib/events';
 import { services, site } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
+export const metadata = {
+  title: 'Event planning in Kathmandu',
+  description: 'Plan memorable weddings, corporate events, concerts and youth programs in Nepal with VIP Group.',
+};
 
 export default async function HomePage() {
-  const events = await getUpcomingEvents({ limit: 3 });
+  const [events, pastEvents] = await Promise.all([
+    getUpcomingEvents({ limit: 3 }),
+    getPastEvents({ limit: 3 }),
+  ]);
 
   return (
     <>
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <h1>Events that bring people together, planned down to the last detail.</h1>
+            <p className="hero-eyebrow"><span /> Nepal's event management partner</p>
+            <h1>Exceptional events, delivered with precision.</h1>
             <p className="hero-lead">
-              From weddings and corporate programs to youth empowerment forums, we handle the
-              planning, the people and the production, so you can enjoy the day.
+              From executive conferences and brand launches to weddings and festivals,
+              VIP Group brings every detail together under one trusted team.
             </p>
             <div className="btn-row">
-              <Link href="/contact" className="btn btn-primary">Plan your event</Link>
-              <Link href="/events" className="btn btn-light">See upcoming events</Link>
+              <Link href="/contact" className="btn btn-primary">Plan your event <span aria-hidden="true">→</span></Link>
+              <Link href="/services" className="btn btn-light">Explore services</Link>
+            </div>
+            <div className="hero-proof" aria-label="Service highlights">
+              <div><strong>1</strong><span>Dedicated team</span></div>
+              <div><strong>100%</strong><span>Detail managed</span></div>
+              <div><strong>Nepal</strong><span>Nationwide reach</span></div>
             </div>
           </div>
 
-          <div className="hero-tickets" aria-label="Next events">
-            {events.length > 0 ? (
-              events.map((e) => <EventCard key={e.id} event={e} />)
-            ) : (
-              <div className="hero-empty">
-                <p>Upcoming events will appear here.</p>
-                <Link href="/events">View all events</Link>
-              </div>
-            )}
+          <div className="hero-showcase" aria-label="VIP Group event experience">
+            <div className="hero-image" role="img" aria-label="Professional outdoor event with guests and stage lighting" />
+            <div className="hero-showcase-card">
+              <span className="chip">Now planning</span>
+              <strong>Corporate &amp; private experiences</strong>
+              <p>Strategy, production and guest management in one place.</p>
+            </div>
+            <div className="hero-showcase-badge" aria-hidden="true">
+              <span>END TO END</span>
+              <strong>VIP</strong>
+            </div>
           </div>
         </div>
       </section>
@@ -54,6 +69,21 @@ export default async function HomePage() {
           <p className="section-link"><Link href="/services">See everything we offer</Link></p>
         </div>
       </section>
+
+      {pastEvents.length > 0 && (
+        <section className="section section-alt">
+          <div className="container">
+            <div className="section-head">
+              <h2>Recent work</h2>
+              <p>A few events we have delivered, from weddings to youth forums.</p>
+            </div>
+            <div className="event-grid">
+              {pastEvents.map((e) => <EventCard key={e.id} event={e} past />)}
+            </div>
+            <p className="section-link"><Link href="/events">View all events</Link></p>
+          </div>
+        </section>
+      )}
 
       <section className="section section-alt">
         <div className="container">

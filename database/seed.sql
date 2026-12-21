@@ -41,4 +41,9 @@ INSERT IGNORE INTO events (slug, title, description, category, venue, city, even
 ('campus-career-fair', 'Campus Career Fair',
  'Employers met graduating students for interviews, CV clinics and career talks across a full day.',
  'Youth', 'Kathmandu Convention Hall', 'Kathmandu', DATE_ADD(CURDATE(), INTERVAL -90 DAY), '09:00:00', 600);
+
+UPDATE events SET image_url = 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=85' WHERE slug IN ('annual-youth-leadership-summit','startup-networking-evening','corporate-innovation-forum');
+UPDATE events SET image_url = 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85' WHERE slug IN ('spring-wedding-showcase','winter-wedding-expo');
+UPDATE events SET image_url = 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=85' WHERE slug IN ('lakeside-music-night','dashain-cultural-night');
+UPDATE events SET image_url = 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1200&q=85' WHERE slug IN ('cultural-heritage-festival','community-volunteer-camp','campus-career-fair');
  

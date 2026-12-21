@@ -2,7 +2,7 @@ import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import { services } from '@/lib/site';
 
-export const metadata = { title: 'Services' };
+export const metadata = { title: 'Event planning services', description: 'Full-service planning for weddings, corporate events, cultural programs, concerts and youth workshops in Kathmandu and Nepal.' };
 
 const steps = [
   { title: 'Brief', text: 'We meet, listen and write down your goals, guest count, date and budget.' },

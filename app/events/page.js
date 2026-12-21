@@ -4,7 +4,10 @@ import EventCard from '@/components/EventCard';
 import { getPastEvents, getUpcomingEvents } from '@/lib/events';
 import { categories } from '@/lib/site';
 
-export const metadata = { title: 'Events' };
+export const metadata = {
+  title: 'Upcoming and past events',
+  description: 'Browse upcoming public events, conferences, festivals and showcases from VIP Group, plus a selection of past events.',
+};
 export const dynamic = 'force-dynamic';
 
 export default async function EventsPage({ searchParams }) {

@@ -10,6 +10,7 @@ const links = [
   { href: '/about', label: 'About' },
   { href: '/services', label: 'Services' },
   { href: '/events', label: 'Events' },
+  { href: '/blog', label: 'Journal' },
 ];
 
 export default function Navbar() {
@@ -51,6 +52,13 @@ export default function Navbar() {
               {l.label}
             </Link>
           ))}
+          <Link
+            href="/admin/login"
+            className="nav-admin-link"
+            aria-current={isActive('/admin') ? 'page' : undefined}
+          >
+            <span aria-hidden="true">◉</span> Admin login
+          </Link>
           <Link href="/contact" className="btn btn-primary btn-sm" aria-current={isActive('/contact') ? 'page' : undefined}>
             Contact us
           </Link>

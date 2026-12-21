@@ -2,7 +2,7 @@ import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import { site } from '@/lib/site';
 
-export const metadata = { title: 'About' };
+export const metadata = { title: 'About VIP Group', description: 'Meet the Kathmandu event management team behind weddings, corporate events, cultural celebrations and youth programs across Nepal.' };
 
 const values = [
   {

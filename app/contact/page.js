@@ -2,7 +2,7 @@ import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
 import { site } from '@/lib/site';
 
-export const metadata = { title: 'Contact' };
+export const metadata = { title: 'Contact', description: 'Tell VIP Group about your wedding, conference, festival or youth program and receive a response within one working day.' };
 
 export default function ContactPage({ searchParams }) {
   const subject = typeof searchParams?.subject === 'string' ? searchParams.subject.slice(0, 150) : '';

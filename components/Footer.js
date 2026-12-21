@@ -15,7 +15,11 @@ export default function Footer() {
             <li><Link href="/about">About</Link></li>
             <li><Link href="/services">Services</Link></li>
             <li><Link href="/events">Events</Link></li>
+            <li><Link href="/blog">Journal</Link></li>
             <li><Link href="/contact">Contact</Link></li>
+            <li><Link href="/privacy">Privacy</Link></li>
+            <li><Link href="/terms">Terms</Link></li>
+            <li><Link href="/admin/login">Admin login</Link></li>
           </ul>
         </nav>
         <div>

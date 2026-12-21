@@ -35,6 +35,38 @@ Open http://localhost:3000
 ## 5. See contact messages
     mysql -u root -p -e "USE event_management; SELECT id, name, email, subject, created_at FROM contact_messages ORDER BY id DESC;"
 
+## 5. Admin panel
+
+Set `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, and `SITE_URL` in `.env.local`,
+then open `/admin`. The panel manages events, published/draft blogs, gallery items, testimonials,
+and clients. Run `database/schema.sql` again after pulling changes to create the new content tables
+and event fields.
+
+## Role-based access
+
+For multiple team accounts, set `ADMIN_USERS` as a JSON array:
+
+    ADMIN_USERS=[{"username":"admin","password":"change-me","role":"super_admin"},{"username":"editor","password":"change-me","role":"editor"},{"username":"writer","password":"change-me","role":"author"},{"username":"reviewer","password":"change-me","role":"viewer"}]
+
+- `super_admin` and `admin`: full create, edit and delete access to all content.
+- `editor`: manage events, blogs, gallery, testimonials and clients.
+- `author`: manage blogs only.
+- `viewer`: read-only access to content lists.
+
+## Phase 1 authentication setup
+
+Run the safe role and staff-account migration once:
+
+    mysql -u event_user -p event_management < database/migrations/001_phase1_auth_rbac.sql
+
+Set strong `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `ADMIN_SESSION_SECRET` values in `.env.local`,
+then create the initial hashed staff administrator:
+
+    npm run seed:admin
+
+The seed script uses MySQL credentials from `.env.local` and stores an scrypt password hash.
+Restart `npm run dev` after changing authentication environment variables.
+
 ## 6. Customise
 - Business name, address, phone, email, and the services list: `lib/site.js`
 - Colours and fonts: top of `app/globals.css` (`:root` variables) and `app/layout.js`

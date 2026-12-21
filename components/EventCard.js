@@ -10,6 +10,11 @@ export default function EventCard({ event, past = false }) {
       href={`/events/${event.slug}`}
       className={`ticket cat-${event.category.toLowerCase()}${past ? ' is-past' : ''}`}
     >
+      {event.image_url && (
+        <div className="ticket-image">
+          <img src={event.image_url} alt="" loading="lazy" />
+        </div>
+      )}
       <div className="ticket-stub">
         <span className="ticket-month">{d.month}</span>
         <span className="ticket-day">{d.day}</span>

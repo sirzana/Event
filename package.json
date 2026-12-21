@@ -5,12 +5,18 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "seed:admin": "node database/seed_admin.js",
+    "setup:phase1": "node database/setup_phase1.js"
   },
   "dependencies": {
     "mysql2": "^3.11.3",
     "next": "14.2.15",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "typescript": "7.1.2"
   }
 }
